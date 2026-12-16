@@ -1,34 +1,111 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dr. Tamer | Version 2</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #0f172a;
-      color: white;
-      text-align: center;
-      padding: 60px 20px;
+  <title>Dr. Tamer | Version 3</title>
+  <script>
+    const root = document.documentElement;
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        root.dataset.theme = 'light';
+      }
+    } catch {
+      // Keep the original dark theme if storage is unavailable.
     }
-    h1 { color: #38bdf8; }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #0f172a;
+      --text: #f8fafc;
+      --accent: #38bdf8;
+      --muted: #cbd5e1;
+    }
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --background: #f0f9ff;
+      --text: #0f172a;
+      --accent: #0369a1;
+      --muted: #475569;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 60rem;
+      padding: 1.25rem;
+      font-family: Arial, sans-serif;
+      background: var(--background);
+      color: var(--text);
+      text-align: center;
+    }
+    main { padding-block: 12vh; }
+    h1 {
+      font-size: clamp(2rem, 6vw, 3.5rem);
+      color: var(--accent);
+      margin: 0;
+    }
+    p {
+      line-height: 1.5;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
     button {
-      background: #38bdf8;
-      color: #0f172a;
+      background: var(--accent);
+      color: var(--background);
       padding: 14px 28px;
+      font: inherit;
+      font-weight: bold;
       border: none;
       border-radius: 10px;
       cursor: pointer;
     }
+    button:focus-visible {
+      outline: 3px solid var(--text);
+      outline-offset: 4px;
+    }
+    #theme {
+      display: block;
+      margin-left: auto;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--accent);
+      border-radius: 2rem;
+      padding: 12px 18px;
+      min-height: 44px;
+      font-weight: normal;
+    }
   </style>
 </head>
 <body>
-  <h1>Dr. Tamer Urology</h1>
-  <h2>Website Version 2</h2>
-  <p>My first experimental GitHub branch.</p>
-  <button onclick="this.innerText='Branch test successful!'">
-    Test my website
-  </button>
+  <button id="theme">Switch to light mode</button>
+  <main>
+    <h1>Dr. Tamer Urology</h1>
+    <h2>Website Version 3</h2>
+    <p>My first experimental GitHub branch.</p>
+    <button onclick="this.innerText='Branch test successful!'">
+      Test my website
+    </button>
+  </main>
+  <script>
+    const toggle = document.getElementById('theme');
+
+    function updateLabel() {
+      toggle.textContent = root.dataset.theme === 'light'
+        ? 'Switch to dark mode'
+        : 'Switch to light mode';
+    }
+
+    updateLabel();
+    toggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = theme;
+      updateLabel();
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        // The switch still works for this visit when saving is blocked.
+      }
+    });
+  </script>
 </body>
 </html>
